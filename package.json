@@ -3,7 +3,17 @@
   "version": "1.1.0",
   "description": "Conditional execution gates for Pi. Hold, approve, or block tool calls based on rules. Safety layer for dangerous operations.",
   "keywords": [
-    "pi-package"
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "gate",
+    "conditional",
+    "execution",
+    "gates",
+    "hold",
+    "approve",
+    "block",
+    "calls"
   ],
   "license": "MIT",
   "author": "artale",
