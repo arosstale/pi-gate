@@ -10,7 +10,7 @@
  * /gate log                 — recent gate events
  * /gate learn               — suggest rules from recent errors
  */
-import type { ExtensionAPI } from '@anthropic-ai/claude-code'
+import type { ExtensionAPI } from '@earendil-works/pi-coding-agent'
 import { readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { join } from 'path'
 import { homedir } from 'os'
@@ -134,7 +134,7 @@ export default function init(pi: ExtensionAPI) {
     }
   })
 
-  pi.addCommand({ name: 'gate', description: 'Manage execution gates',
+  pi.registerCommand('gate', {description: 'Manage execution gates',
     handler: async (args) => {
       const parts = args.trim().split(/\s+/)
       const sub = parts[0]?.toLowerCase()
@@ -159,7 +159,7 @@ export default function init(pi: ExtensionAPI) {
     }
   })
 
-  pi.addTool({ name: 'gate_list', description: 'List active execution gate rules.',
-    parameters: { type: 'object', properties: {} }, handler: async () => formatRules()
+  pi.registerTool({ name: 'gate_list', label: 'gate_list', description: 'List active execution gate rules.',
+    parameters: { type: 'object', properties: {} }, execute: async () => formatRules()
   })
 }

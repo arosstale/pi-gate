@@ -2,11 +2,34 @@
   "name": "@artale/pi-gate",
   "version": "1.1.0",
   "description": "Conditional execution gates for Pi. Hold, approve, or block tool calls based on rules. Safety layer for dangerous operations.",
-  "keywords": ["pi-package"],
+  "keywords": [
+    "pi-package"
+  ],
   "license": "MIT",
   "author": "artale",
-  "repository": { "type": "git", "url": "https://github.com/artale93/pi-gate.git" },
-  "files": ["src/extension.ts"],
-  "pi": { "extensions": ["src/extension.ts"] },
-  "peerDependencies": { "@mariozechner/pi-coding-agent": "*" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/artale93/pi-gate.git"
+  },
+  "files": [
+    "src/extension.ts"
+  ],
+  "pi": {
+    "extensions": [
+      "src/extension.ts"
+    ],
+    "tools": [
+      "gate",
+      "gate_list"
+    ],
+    "commands": []
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.0.0"
+  },
+  "scripts": {
+    "test": "pi -ne --no-tools -e \"src/extension.ts\" -p \"reply with one word: loaded\"",
+    "build": "echo \"build ok\""
+  },
+  "dependencies": {}
 }
